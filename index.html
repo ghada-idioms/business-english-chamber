@@ -58,10 +58,23 @@ const save=()=>localStorage.setItem('bizprog',JSON.stringify(prog));
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let cur=null;
-function stopAudio(){if(cur){cur.pause();cur=null}}
+const P=new Audio();P.preload='auto';let unlocked=false;
+const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+function unlock(){if(unlocked)return;unlocked=true;try{P.src=SIL;const r=P.play();if(r&&r.catch)r.catch(()=>{unlocked=false})}catch(e){unlocked=false}}
+['touchstart','touchend','click','keydown','pointerdown'].forEach(ev=>document.addEventListener(ev,unlock,{passive:true}));
+function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:12px;right:12px;bottom:14px;background:#C0392B;color:#fff;padding:12px;border-radius:12px;font-size:14px;z-index:9;text-align:center';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',6000)}
+function stopAudio(){try{P.pause()}catch(e){}P.onended=null;cur=null}
 window.AUD={};const loading={};
-function loadAudio(l){if(loading[l])return loading[l];return loading[l]=new Promise(r=>{const s=document.createElement('script');s.src='audio_L'+l+'.js';s.onload=()=>r(true);s.onerror=()=>{delete loading[l];r(false)};document.head.appendChild(s)})}
-async function play(l,i,slow,done){stopAudio();await loadAudio(l);const src=AUD['L'+l+'_'+i];if(!src){if(done)done();return}const a=new Audio(src);a.playbackRate=slow?0.7:1;a.preservesPitch=true;a.webkitPreservesPitch=true;cur=a;if(done)a.onended=done;a.play().catch(()=>{if(done)done()});}
+function loadAudio(l){if(loading[l])return loading[l];return loading[l]=new Promise(r=>{const s=document.createElement('script');s.src='audio_L'+l+'.js?v=2';s.onload=()=>r(true);s.onerror=()=>{delete loading[l];r(false)};document.head.appendChild(s)})}
+function preloadAll(){let p=Promise.resolve();LEVELS.forEach(l=>{p=p.then(()=>loadAudio(l.id))})}
+function play(l,i,slow,done){
+  stopAudio();const key='L'+l+'_'+i;
+  const go=()=>{const src=AUD[key];if(!src){toast('ملف الصوت لم يُحمَّل. تأكد من الإنترنت ثم حاول مرة أخرى.');if(done)done();return}
+    P.onended=done||null;P.onerror=()=>{toast('تعذر تشغيل الصوت على هذا المتصفح');if(done)done()};
+    P.src=src;P.playbackRate=slow?0.7:1;try{P.preservesPitch=true;P.webkitPreservesPitch=true}catch(e){}
+    cur=P;const r=P.play();if(r&&r.catch)r.catch(e=>{toast('الصوت متوقف: اضغط الزر مرة أخرى. تأكد أن صوت الجهاز مرتفع وليس على الصامت. ('+(e.name||'')+')');if(done)done()})};
+  if(AUD[key])go();else{loadAudio(l).then(go)}
+}
 function header(){return `<header class="top"><div class="logo">E</div><div><h1>English for Business</h1><div class="sub">إنجليزي الأعمال | الغرفة التجارية السعودية</div></div></header>`}
 function home(){
   stopAudio();
@@ -160,6 +173,6 @@ function result(){
   const nxt=LEVELS.find(x=>x.id==Q.id+1);
   app.innerHTML=header()+`<div class="card center"><div class="big">${pass?'🏆':'💪'}</div><h2 style="color:var(--sand)">${pass?'مبروك! نجحت في المستوى':'قريب جداً! كرر المستوى وحاول مرة أخرى'}</h2><div style="font-size:30px;font-weight:800">${Q.ok} / ${Q.qs.length} (${Math.round(r*100)}%)</div><p>${pass?'ممتاز. استمر وانتقل للمستوى التالي.':'استمع للجمل مرة أخرى وسجّل صوتك، ثم أعد الاختبار.'}</p><div class="row" style="justify-content:center"><button class="b g" onclick="level(${Q.id})">مراجعة المستوى</button><button class="b" onclick="quiz(${Q.id})">أعد الاختبار</button>${pass&&nxt?`<button class="b o" onclick="level(${nxt.id})">المستوى التالي ←</button>`:''}<button class="b g" onclick="home()">الرئيسية</button></div></div>`;
 }
-home();
+home();preloadAll();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
