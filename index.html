@@ -58,21 +58,40 @@ const save=()=>localStorage.setItem('bizprog',JSON.stringify(prog));
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let cur=null;
-const P=new Audio();P.preload='auto';let unlocked=false;
-const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
-function unlock(){if(unlocked)return;unlocked=true;try{P.src=SIL;const r=P.play();if(r&&r.catch)r.catch(()=>{unlocked=false})}catch(e){unlocked=false}}
+const P=new Audio();P.preload='auto';let unlocked=false,ctx=null,waSrc=null,forceWA=false;
+const SIL='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+function unlock(){
+  try{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(C)ctx=new C()}if(ctx&&ctx.state==='suspended')ctx.resume()}catch(e){}
+  if(unlocked)return;unlocked=true;
+  try{P.src=SIL;const r=P.play();if(r&&r.catch)r.catch(()=>{unlocked=false})}catch(e){unlocked=false}
+}
 ['touchstart','touchend','click','keydown','pointerdown'].forEach(ev=>document.addEventListener(ev,unlock,{passive:true}));
-function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:12px;right:12px;bottom:14px;background:#C0392B;color:#fff;padding:12px;border-radius:12px;font-size:14px;z-index:9;text-align:center';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',6000)}
-function stopAudio(){try{P.pause()}catch(e){}P.onended=null;cur=null}
+function toast(m){let t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:12px;right:12px;bottom:14px;background:#C0392B;color:#fff;padding:12px;border-radius:12px;font-size:14px;z-index:9;text-align:center';document.body.appendChild(t)}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',7000)}
+function stopAudio(){try{P.pause()}catch(e){}P.onended=null;P.onerror=null;if(waSrc){try{waSrc.onended=null;waSrc.stop()}catch(e){}waSrc=null}cur=null}
 window.AUD={};const loading={};
-function loadAudio(l){if(loading[l])return loading[l];return loading[l]=new Promise(r=>{const s=document.createElement('script');s.src='audio_L'+l+'.js?v=2';s.onload=()=>r(true);s.onerror=()=>{delete loading[l];r(false)};document.head.appendChild(s)})}
+function loadAudio(l){if(loading[l])return loading[l];return loading[l]=new Promise(r=>{const s=document.createElement('script');s.src='audio_L'+l+'.js?v=3';s.onload=()=>r(true);s.onerror=()=>{delete loading[l];r(false)};document.head.appendChild(s)})}
 function preloadAll(){let p=Promise.resolve();LEVELS.forEach(l=>{p=p.then(()=>loadAudio(l.id))})}
+const bytesCache={},urlCache={};
+function bytesOf(key){if(bytesCache[key])return bytesCache[key];const s=AUD[key];if(!s)return null;const bin=atob(s.split(',')[1]);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return bytesCache[key]=u}
+function urlOf(key){if(urlCache[key])return urlCache[key];const u=bytesOf(key);if(!u)return null;return urlCache[key]=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}))}
+function playWA(key,slow,done,why){
+  const u=bytesOf(key);if(!ctx||!u){toast('تعذر تشغيل الصوت على هذا المتصفح. جرّب Chrome أو Safari. ('+why+')');if(done)done();return}
+  try{ctx.resume&&ctx.resume()}catch(e){}
+  const buf=u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength);
+  const start=ab=>{const s=ctx.createBufferSource();s.buffer=ab;s.playbackRate.value=slow?0.7:1;s.connect(ctx.destination);s.onended=()=>{if(waSrc===s){waSrc=null;if(done)done()}};waSrc=s;s.start(0)};
+  const fail=e=>{toast('تعذر تشغيل الصوت على هذا المتصفح. جرّب Chrome أو Safari. ('+why+')');if(done)done()};
+  try{const p=ctx.decodeAudioData(buf,start,fail);if(p&&p.catch)p.catch(fail)}catch(e){fail(e)}
+}
 function play(l,i,slow,done){
   stopAudio();const key='L'+l+'_'+i;
-  const go=()=>{const src=AUD[key];if(!src){toast('ملف الصوت لم يُحمَّل. تأكد من الإنترنت ثم حاول مرة أخرى.');if(done)done();return}
-    P.onended=done||null;P.onerror=()=>{toast('تعذر تشغيل الصوت على هذا المتصفح');if(done)done()};
-    P.src=src;P.playbackRate=slow?0.7:1;try{P.preservesPitch=true;P.webkitPreservesPitch=true}catch(e){}
-    cur=P;const r=P.play();if(r&&r.catch)r.catch(e=>{toast('الصوت متوقف: اضغط الزر مرة أخرى. تأكد أن صوت الجهاز مرتفع وليس على الصامت. ('+(e.name||'')+')');if(done)done()})};
+  const go=()=>{
+    if(!AUD[key]){toast('ملف الصوت لم يُحمَّل. تأكد من الإنترنت ثم حاول مرة أخرى.');if(done)done();return}
+    if(forceWA){playWA(key,slow,done,'wa');return}
+    let fell=false;const fall=why=>{if(fell)return;fell=true;P.onerror=null;P.onended=null;try{P.pause()}catch(e){}playWA(key,slow,done,why)};
+    P.onended=done||null;P.onerror=()=>fall('e'+(P.error?P.error.code:0));
+    const url=urlOf(key)||AUD[key];
+    P.src=url;P.playbackRate=slow?0.7:1;try{P.preservesPitch=true;P.webkitPreservesPitch=true}catch(e){}
+    cur=P;const r=P.play();if(r&&r.catch)r.catch(e=>{if(e&&e.name==='NotAllowedError'){toast('الصوت متوقف: اضغط الزر مرة أخرى. تأكد أن صوت الجهاز مرتفع وليس على الصامت.');if(done)done()}else fall(e&&e.name||'x')})};
   if(AUD[key])go();else{loadAudio(l).then(go)}
 }
 function header(){return `<header class="top"><div class="logo">E</div><div><h1>English for Business</h1><div class="sub">إنجليزي الأعمال | الغرفة التجارية السعودية</div></div></header>`}
