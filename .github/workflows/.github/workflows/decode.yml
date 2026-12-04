@@ -1,0 +1,26 @@
+name: decode
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: decode audio
+        run: |
+          python3 - <<'PY'
+          import re,base64,os,glob
+          os.makedirs('a',exist_ok=True)
+          n=0
+          for f in sorted(glob.glob('audio_L*.js')):
+              for k,b in re.findall(r"AUD\['(L\d_\d)'\]='data:audio/mpeg;base64,([A-Za-z0-9+/=]+)'",open(f).read()):
+                  open('a/'+k+'.mp3','wb').write(base64.b64decode(b)); n+=1
+          print(n)
+          PY
+          ls a | wc -l
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -A
+          git commit -m "decode audio" || echo nothing
+          git push
