@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>English for Business | الغرفة التجارية</title>
+<meta name="theme-color" content="#222B56">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--navy:#222B56;--blue:#0B4683;--teal:#1A9695;--gold:#D69510;--sand:#F2D679;--ink:#121B2B;--cream:#FFF6DC;--ok:#1A9695;--bad:#C0392B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,var(--ink),var(--navy) 45%,var(--blue));background-attachment:fixed;color:#fff;min-height:100vh}
+#app{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+header.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--gold),var(--sand));display:grid;place-items:center;font-size:24px;color:var(--navy);font-weight:800}
+h1{font-size:20px;margin:0;color:var(--sand)} .sub{font-size:12px;opacity:.8}
+.back{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:10px;padding:8px 12px;font-size:15px;cursor:pointer;margin-bottom:10px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(242,214,121,.25);border-radius:16px;padding:14px;margin:10px 0}
+.hero{background:linear-gradient(135deg,var(--teal),var(--blue));border:0;padding:18px}
+.hero h2{margin:0 0 6px;font-size:19px;color:#fff}
+.bar{height:10px;background:rgba(255,255,255,.2);border-radius:8px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--sand))}
+.lv{display:flex;align-items:center;gap:12px;cursor:pointer}
+.lv .n{width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;display:grid;place-items:center;font-size:20px;flex:none}
+.lv.done .n{background:var(--teal);color:#fff}
+.lv b{display:block;font-size:16px;direction:ltr;text-align:left} .lv small{opacity:.8}
+.lv .st{margin-inline-start:auto;font-size:13px;color:var(--sand);white-space:nowrap}
+.ph .en{font-size:21px;font-weight:700;direction:ltr;text-align:left;color:var(--sand);line-height:1.35}
+.ph .ar{font-size:16px;margin-top:6px} .ph .pr{font-size:14px;opacity:.75;margin-top:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button.b{border:0;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:700;cursor:pointer;background:var(--sand);color:var(--navy)}
+button.b.t{background:var(--teal);color:#fff} button.b.g{background:rgba(255,255,255,.15);color:#fff} button.b.r{background:var(--bad);color:#fff} button.b.o{background:var(--gold);color:var(--navy)}
+button.b:disabled{opacity:.5}
+.fb{margin-top:10px;font-size:15px;line-height:1.9}
+.w{display:inline-block;direction:ltr;padding:2px 8px;border-radius:8px;margin:2px;font-weight:700}
+.w.ok{background:var(--ok)} .w.no{background:var(--bad)}
+.q{font-size:18px;margin:6px 0 10px;line-height:1.6}
+.q .en{direction:ltr;display:block;text-align:left;font-weight:700;color:var(--sand)}
+.opt{display:block;width:100%;text-align:start;background:rgba(255,255,255,.1);color:#fff;border:2px solid transparent;border-radius:12px;padding:12px;margin:8px 0;font-size:16px;cursor:pointer}
+.opt.en{direction:ltr;text-align:left}
+.opt.right{border-color:var(--ok);background:rgba(26,150,149,.4)} .opt.wrong{border-color:var(--bad);background:rgba(192,57,43,.35)}
+.dlg{display:flex;margin:8px 0} .dlg .bub{max-width:88%;padding:10px 12px;border-radius:14px;direction:ltr;text-align:left;font-weight:600}
+.dlg.v{justify-content:flex-start} .dlg.v .bub{background:var(--blue)}
+.dlg.e{justify-content:flex-end} .dlg.e .bub{background:var(--gold);color:var(--navy)}
+.dlg small{display:block;font-weight:400;opacity:.85;direction:rtl;text-align:right;margin-top:3px}
+.tag{font-size:12px;opacity:.8;margin:6px 0 0}
+.big{font-size:44px;text-align:center}.center{text-align:center}
+h3{color:var(--sand);margin:18px 0 4px}
+.note{font-size:13px;opacity:.75}
+</style></head><body><div id="app"></div>
+<script>
+const LEVELS=[{"id": 1, "en": "Greetings and Introductions", "ar": "التحيات والتعارف", "ic": "👋", "p": [["Good morning. How are you?", "صباح الخير. إزيك؟", "جود مورنينج. هاو آر يو؟"], ["I am fine, thank you. And you?", "أنا كويس، شكراً. وإنت؟", "آي أم فاين، ثانك يو. أند يو؟"], ["What is your name?", "اسمك إيه؟", "وات إز يور نيم؟"], ["My name is Khaled. Nice to meet you.", "اسمي خالد. تشرفت بمعرفتك.", "ماي نيم إز خالد. نايس تو ميت يو."], ["Where are you from?", "إنت منين؟", "وير آر يو فروم؟"], ["I am from Saudi Arabia.", "أنا من السعودية.", "آي أم فروم سعودي أرابيا."], ["What do you do?", "بتشتغل إيه؟", "وات دو يو دو؟"], ["I work at the Chamber of Commerce.", "أنا أعمل في الغرفة التجارية.", "آي وورك آت ذا تشيمبر أوف كومرس."]]}, {"id": 2, "en": "Polite Words and Small Talk", "ar": "كلمات المجاملة والحديث البسيط", "ic": "🤝", "p": [["Thank you very much.", "شكراً جزيلاً.", "ثانك يو فيري ماتش."], ["You are welcome.", "عفواً / على الرحب والسعة.", "يو آر ويلكم."], ["Excuse me, can you help me?", "لو سمحت، ممكن تساعدني؟", "إكسكيوز مي، كان يو هيلب مي؟"], ["Of course. How can I help you?", "طبعاً. أقدر أساعدك إزاي؟", "أوف كورس. هاو كان آي هيلب يو؟"], ["Would you like tea or coffee?", "تحب شاي ولا قهوة؟", "وود يو لايك تي أور كوفي؟"], ["Coffee, please. Thank you.", "قهوة من فضلك. شكراً.", "كوفي، بليز. ثانك يو."], ["I am sorry, I do not understand.", "آسف، أنا مش فاهم.", "آي أم سوري، آي دو نوت أندرستاند."], ["No problem. I will speak slowly.", "مفيش مشكلة. هتكلم ببطء.", "نو بروبليم. آي ويل سبيك سلوولي."]]}, {"id": 3, "en": "Welcoming Visitors at Reception", "ar": "استقبال الزوار", "ic": "🏢", "p": [["Welcome to the Saudi Chamber of Commerce.", "أهلاً بك في الغرفة التجارية السعودية.", "ويلكم تو ذا سعودي تشيمبر أوف كومرس."], ["Thank you. I have an appointment.", "شكراً. عندي موعد.", "ثانك يو. آي هاف أن أبوينتمنت."], ["May I have your name, please?", "ممكن اسمك من فضلك؟", "مي آي هاف يور نيم، بليز؟"], ["My name is John Smith, from Canada.", "اسمي جون سميث، من كندا.", "ماي نيم إز جون سميث، فروم كندا."], ["Who would you like to see?", "مين تحب تقابل؟", "هو وود يو لايك تو سي؟"], ["I would like to see the Director.", "أريد مقابلة المدير.", "آي وود لايك تو سي ذا ديركتر."], ["Please wait here. He will be with you shortly.", "من فضلك انتظر هنا. سيكون معك بعد قليل.", "بليز ويت هير. هي ويل بي ويذ يو شورتلي."], ["Thank you. I will wait.", "شكراً. سأنتظر.", "ثانك يو. آي ويل ويت."]]}, {"id": 4, "en": "Phone Calls and Appointments", "ar": "المكالمات والمواعيد", "ic": "📞", "p": [["Saudi Chamber of Commerce, how can I help you?", "الغرفة التجارية السعودية، كيف أساعدك؟", "سعودي تشيمبر أوف كومرس، هاو كان آي هيلب يو؟"], ["Hello, I would like to speak to Mr. Ahmed.", "مرحباً، أريد التحدث مع الأستاذ أحمد.", "هالو، آي وود لايك تو سبيك تو ميستر أحمد."], ["Mr. Ahmed is not available. Can I take a message?", "الأستاذ أحمد غير موجود. أقدر آخد رسالة؟", "ميستر أحمد إز نوت أفيلابل. كان آي تيك أ ميسيج؟"], ["Yes, please ask him to call me back.", "نعم، من فضلك قل له يتصل بي.", "يس، بليز آسك هيم تو كول مي باك."], ["Could you spell your name, please?", "ممكن تتهجى اسمك من فضلك؟", "كود يو سبيل يور نيم، بليز؟"], ["Of course. It is S, M, I, T, H.", "طبعاً. هو إس، إم، آي، تي، إتش.", "أوف كورس. إت إز إس، إم، آي، تي، إتش."], ["Can we meet on Sunday at ten o'clock?", "ممكن نتقابل الأحد الساعة عشرة؟", "كان وي ميت أون ساندي آت تين أوكلوك؟"], ["Yes, that works for me.", "نعم، ده يناسبني.", "يس، ذات وركس فور مي."]]}, {"id": 5, "en": "Chamber Services", "ar": "خدمات الغرفة التجارية", "ic": "📄", "p": [["How can I register my company?", "إزاي أسجل شركتي؟", "هاو كان آي ريجستر ماي كومباني؟"], ["You need to fill out this form.", "تحتاج أن تملأ هذا النموذج.", "يو نيد تو فيل آوت ذيس فورم."], ["What documents do I need?", "إيه المستندات اللي أحتاجها؟", "وات دوكيومنتس دو آي نيد؟"], ["You need a commercial registration and a passport copy.", "تحتاج سجل تجاري وصورة من جواز السفر.", "يو نيد أ كومرشال ريجستريشن أند أ باسبورت كوبي."], ["How much is the membership fee?", "كام رسوم العضوية؟", "هاو ماتش إز ذا ممبرشيب في؟"], ["The fee is one thousand riyals per year.", "الرسوم ألف ريال في السنة.", "ذا في إز وان ثاوزند ريالز بير يير."], ["When will the certificate be ready?", "إمتى هتكون الشهادة جاهزة؟", "وين ويل ذا سرتيفيكت بي ريدي؟"], ["It will be ready in three working days.", "ستكون جاهزة خلال ثلاثة أيام عمل.", "إت ويل بي ريدي إن ثري ووركينج ديز."]]}, {"id": 6, "en": "Meetings, Offices and Directions", "ar": "الاجتماعات والمكاتب والاتجاهات", "ic": "🧭", "p": [["Where is the meeting room?", "فين قاعة الاجتماعات؟", "وير إز ذا ميتينج روم؟"], ["It is on the second floor, next to the elevator.", "في الدور التاني، جنب الأسانسير.", "إت إز أون ذا سيكند فلور، نكست تو ذي إليفيتر."], ["Where is the restroom?", "فين دورة المياه؟", "وير إز ذا ريستروم؟"], ["It is down the hall, on your left.", "في آخر الممر، على شمالك.", "إت إز داون ذا هول، أون يور لفت."], ["Let me introduce you to our manager.", "خليني أعرفك على مديرنا.", "ليت مي إنتروديوس يو تو أور مانيجر."], ["It is a pleasure to meet you.", "يسعدني التعرف عليك.", "إت إز أ بليجر تو ميت يو."], ["Would you like to see the agenda?", "تحب تشوف جدول الأعمال؟", "وود يو لايك تو سي ذي أجيندا؟"], ["Yes, please. Thank you.", "نعم من فضلك. شكراً.", "يس، بليز. ثانك يو."]]}, {"id": 7, "en": "Foreign Delegations and Events", "ar": "الوفود الأجنبية والفعاليات", "ic": "🌍", "p": [["Welcome to Saudi Arabia. How was your flight?", "أهلاً بك في السعودية. كانت رحلتك إزاي؟", "ويلكم تو سعودي أرابيا. هاو واز يور فلايت؟"], ["It was good, thank you. I am a little tired.", "كانت كويسة، شكراً. أنا تعبان شوية.", "إت واز جود، ثانك يو. آي أم أ ليتل تايرد."], ["Which hotel are you staying at?", "إنت نازل في أنهي فندق؟", "ويتش هوتيل آر يو ستيينج آت؟"], ["We are staying at the Hilton Hotel.", "إحنا نازلين في فندق هيلتون.", "وي آر ستيينج آت ذا هيلتون هوتيل."], ["Our delegation is interested in investing in Saudi Arabia.", "وفدنا مهتم بالاستثمار في السعودية.", "أور ديليجيشن إز إنترستد إن إنفستينج إن سعودي أرابيا."], ["We would be happy to give you more information.", "يسعدنا نعطيك معلومات أكتر.", "وي وود بي هابي تو جيف يو مور إنفورميشن."], ["Could you give me your business card?", "ممكن تدّيني كارت العمل بتاعك؟", "كود يو جيف مي يور بيزنس كارد؟"], ["Here is my card. Please call me anytime.", "ده كارتي. اتصل بي في أي وقت.", "هير إز ماي كارد. بليز كول مي إني تايم."]]}, {"id": 8, "en": "Business Talk and Closing", "ar": "حديث الأعمال والختام", "ic": "✉️", "p": [["Could you send us a proposal by email?", "ممكن تبعتلنا عرض بالإيميل؟", "كود يو سيند أس أ بروبوزال باي إيميل؟"], ["Yes, I will send it today.", "نعم، هبعته النهاردة.", "يس، آي ويل سيند إت توداي."], ["Can you repeat that, please?", "ممكن تعيد ده من فضلك؟", "كان يو ريبيت ذات، بليز؟"], ["Sure. The meeting is at two o'clock.", "طبعاً. الاجتماع الساعة اتنين.", "شور. ذا ميتينج إز آت تو أوكلوك."], ["Thank you for visiting us today.", "شكراً على زيارتكم لنا اليوم.", "ثانك يو فور فيزيتينج أس توداي."], ["Thank you for your hospitality. It was a pleasure.", "شكراً على حسن الضيافة. كان من دواعي سروري.", "ثانك يو فور يور هوسبيتاليتي. إت واز أ بليجر."], ["Have a safe trip. See you soon.", "رحلة آمنة. نشوفك قريب.", "هاف أ سيف تريب. سي يو سون."], ["Goodbye. We will stay in touch.", "مع السلامة. هنفضل على تواصل.", "جودباي. وي ويل ستاي إن تاتش."]]}];
+const PASS=0.7;
+const $=s=>document.querySelector(s), app=$('#app');
+let prog=JSON.parse(localStorage.getItem('bizprog')||'{}'); // {id:{best:0.8}}
+const save=()=>localStorage.setItem('bizprog',JSON.stringify(prog));
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let cur=null;
+function stopAudio(){if(cur){cur.pause();cur=null}}
+function play(l,i,slow,done){stopAudio();const a=new Audio(`L${l}_${i}.mp3`);a.playbackRate=slow?0.7:1;a.preservesPitch=true;a.webkitPreservesPitch=true;cur=a;if(done)a.onended=done;a.onerror=()=>{if(done)done()};a.play().catch(()=>{});}
+function header(){return `<header class="top"><div class="logo">E</div><div><h1>English for Business</h1><div class="sub">إنجليزي الأعمال | الغرفة التجارية السعودية</div></div></header>`}
+function home(){
+  stopAudio();
+  const done=LEVELS.filter(l=>prog[l.id]&&prog[l.id].pass).length;
+  let h=header()+`<div class="card hero"><h2>أهلاً بك 👋 ابدأ من المستوى الأول</h2><div>كل مستوى: استمع، كرر، سجّل صوتك، ثم اختبار قصير. أنجزت ${done} من ${LEVELS.length} مستويات.</div><div class="bar"><i style="width:${done/LEVELS.length*100}%"></i></div></div>`;
+  for(const l of LEVELS){const p=prog[l.id];h+=`<div class="card lv ${p&&p.pass?'done':''}" onclick="level(${l.id})"><div class="n">${p&&p.pass?'✓':l.id}</div><div><b>${l.ic} ${esc(l.en)}</b><small>${l.ar}</small></div><div class="st">${p?'أفضل نتيجة '+Math.round(p.best*100)+'%':'لم يبدأ'}</div></div>`}
+  h+=`<p class="note center">نصيحة: ٥ إلى ١٠ دقائق كل يوم أفضل من ساعة مرة واحدة. استخدم سماعة وتحدث بصوت واضح.</p>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function level(id){
+  stopAudio();const L=LEVELS.find(x=>x.id==id);
+  let h=header()+`<button class="back" onclick="home()">← المستويات</button><div class="card hero"><h2 style="direction:ltr;text-align:left">${L.ic} Level ${L.id}: ${esc(L.en)}</h2><div>${L.ar}</div></div>`;
+  h+=`<h3>١. تعلّم الجمل</h3><div class="note">اضغط 🔊 للاستماع، 🐢 للاستماع ببطء، ثم سجّل صوتك وقارن، ثم اضغط ✅ لتقييم نطقك.</div>`;
+  L.p.forEach((p,i)=>{h+=`<div class="card ph" id="c${i}"><div class="en">${esc(p[0])}</div><div class="ar">${p[1]}</div><div class="pr">النطق: ${p[2]}</div>
+  <div class="row"><button class="b" onclick="play(${id},${i})">🔊 استمع</button><button class="b g" onclick="play(${id},${i},true)">🐢 ببطء</button><button class="b o" id="rec${i}" onclick="rec(${id},${i})">🎙 سجّل</button><button class="b t" id="mine${i}" style="display:none" onclick="mine(${i})">▶ صوتي</button><button class="b t" onclick="check(${id},${i})">✅ قيّم نطقي</button></div><div class="fb" id="fb${i}"></div></div>`});
+  h+=`<h3>٢. حوار كامل</h3><div class="note">زائر أجنبي (أزرق) وأنت (ذهبي). اضغط تشغيل الحوار.</div><div class="card">`;
+  for(let k=0;k<8;k+=2){h+=`<div class="dlg v"><div class="bub">${esc(L.p[k][0])}<small>${L.p[k][1]}</small></div></div><div class="dlg e"><div class="bub">${esc(L.p[k+1][0])}<small>${L.p[k+1][1]}</small></div></div>`}
+  h+=`<div class="row"><button class="b" onclick="dialog(${id})">▶ تشغيل الحوار</button><button class="b g" onclick="stopAudio()">⏹ إيقاف</button></div></div>`;
+  h+=`<h3>٣. الاختبار</h3><div class="card"><div>١٠ أسئلة من نفس المستوى (استماع، ترجمة، رد مناسب، ونطق). النجاح من ٧٠٪.</div><div class="row"><button class="b o" onclick="quiz(${id})">ابدأ الاختبار 📝</button></div></div>`;
+  app.innerHTML=h;window.scrollTo(0,0);
+}
+function dialog(id){let k=0;const step=()=>{if(k>7)return;const i=k++;play(id,i,false,()=>setTimeout(step,450))};step()}
+// ---- recording ----
+let recorder=null,chunks=[],mineUrls={};
+async function rec(l,i){
+  const btn=$('#rec'+i);
+  if(recorder&&recorder.state==='recording'){recorder.stop();return}
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({audio:true});
+    chunks=[];recorder=new MediaRecorder(s);
+    recorder.ondataavailable=e=>chunks.push(e.data);
+    recorder.onstop=()=>{s.getTracks().forEach(t=>t.stop());const b=new Blob(chunks,{type:recorder.mimeType||'audio/mp4'});mineUrls[i]=URL.createObjectURL(b);btn.textContent='🎙 سجّل من جديد';btn.className='b o';const m=$('#mine'+i);m.style.display='';$('#fb'+i).innerHTML='تم التسجيل ✅ اضغط «صوتي» ثم «استمع» وقارن النطق.'};
+    recorder.start();btn.textContent='⏹ إيقاف التسجيل';btn.className='b r';$('#fb'+i).textContent='جارٍ التسجيل... انطق الجملة ثم اضغط إيقاف.';
+  }catch(e){$('#fb'+i).textContent='لم أستطع استخدام الميكروفون. اسمح للمتصفح باستخدام الميكروفون من الإعدادات.'}
+}
+function mine(i){stopAudio();if(mineUrls[i]){const a=new Audio(mineUrls[i]);cur=a;a.play()}}
+// ---- speech recognition ----
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim().split(' ').filter(Boolean);
+function score(target,said){const t=norm(target),s=norm(said);const pool=s.slice();let hit=0;const marks=t.map(w=>{const k=pool.indexOf(w);if(k>=0){pool.splice(k,1);hit++;return true}return false});return{marks,words:t,ratio:t.length?hit/t.length:0}}
+function renderScore(r){return r.words.map((w,k)=>`<span class="w ${r.marks[k]?'ok':'no'}">${esc(w)}</span>`).join(' ')}
+function listen(target,cb,err){
+  if(!SR){err('no');return}
+  const r=new SR();r.lang='en-US';r.interimResults=false;r.maxAlternatives=3;let got=false;
+  r.onresult=e=>{got=true;let best=null;for(const a of e.results[0]){const sc=score(target,a.transcript);if(!best||sc.ratio>best.ratio){best=sc;best.said=a.transcript}}cb(best)};
+  r.onerror=e=>{if(!got)err(e.error)};r.onend=()=>{if(!got)err('none')};
+  try{r.start()}catch(e){err('x')}
+}
+function verdict(x){return x>=0.9?'ممتاز! نطقك واضح جداً 🌟':x>=0.6?'جيد 👍 كرر الكلمات الحمراء مرة أخرى':'حاول مرة أخرى ببطء، واستمع للجملة أولاً 🐢'}
+function check(l,i){
+  const fb=$('#fb'+i),t=LEVELS.find(x=>x.id==l).p[i][0];
+  fb.textContent='🎙 تحدث الآن...';
+  listen(t,r=>{fb.innerHTML=renderScore(r)+`<div>${verdict(r.ratio)} (${Math.round(r.ratio*100)}%)</div><div class="note" style="direction:ltr;text-align:left">سمعت: ${esc(r.said)}</div>`},
+  e=>{fb.textContent=(e==='no'||e==='service-not-allowed')?'تقييم النطق التلقائي يعمل على Chrome وEdge وSafari الحديث. سجّل صوتك وقارنه بالنموذج.':(e==='not-allowed'?'اسمح للمتصفح باستخدام الميكروفون.':'لم أسمع شيئاً. حاول مرة أخرى.')});
+}
+// ---- quiz ----
+let Q=null;
+function quiz(id){
+  stopAudio();const L=LEVELS.find(x=>x.id==id),P=L.p;const idx=[0,1,2,3,4,5,6,7];
+  const qs=[];
+  const pick=(n,ex=[])=>shuffle(idx.filter(i=>!ex.includes(i))).slice(0,n);
+  const a=pick(3);
+  a.forEach(i=>qs.push({t:'l2m',i,o:shuffle([i,...pick(2,[i])])}));
+  const b=pick(2,a);
+  b.forEach(i=>qs.push({t:'m2e',i,o:shuffle([i,...pick(2,[i])])}));
+  shuffle([0,2,4,6]).slice(0,3).forEach(i=>qs.push({t:'reply',i,o:shuffle([i+1,...shuffle([1,3,5,7].filter(x=>x!=i+1)).slice(0,2)])}));
+  shuffle(idx).slice(0,2).forEach(i=>qs.push({t:'say',i}));
+  Q={id,qs:shuffle(qs),k:0,ok:0};showQ();
+}
+function showQ(){
+  const L=LEVELS.find(x=>x.id==Q.id),q=Q.qs[Q.k],P=L.p;
+  let h=header()+`<button class="back" onclick="level(${Q.id})">← خروج</button><div class="card"><div class="note">سؤال ${Q.k+1} من ${Q.qs.length}</div><div class="bar"><i style="width:${Q.k/Q.qs.length*100}%"></i></div></div><div class="card">`;
+  if(q.t==='l2m'){h+=`<div class="q">استمع، ثم اختر المعنى الصحيح:</div><div class="row"><button class="b" onclick="play(${Q.id},${q.i})">🔊 استمع</button><button class="b g" onclick="play(${Q.id},${q.i},true)">🐢 ببطء</button></div>`+q.o.map(o=>`<button class="opt" onclick="ans(this,${o==q.i})">${P[o][1]}</button>`).join('');setTimeout(()=>play(Q.id,q.i),300)}
+  if(q.t==='m2e'){h+=`<div class="q">كيف تقول بالإنجليزية:<br><b>${P[q.i][1]}</b></div>`+q.o.map(o=>`<button class="opt en" onclick="ans(this,${o==q.i})">${esc(P[o][0])}</button>`).join('')}
+  if(q.t==='reply'){h+=`<div class="q">الزائر يقول:<span class="en">${esc(P[q.i][0])}</span>اختر الرد المناسب:</div><div class="row"><button class="b" onclick="play(${Q.id},${q.i})">🔊 استمع</button></div>`+q.o.map(o=>`<button class="opt en" onclick="ans(this,${o==q.i+1})">${esc(P[o][0])}</button>`).join('');setTimeout(()=>play(Q.id,q.i),300)}
+  if(q.t==='say'){h+=`<div class="q">انطق هذه الجملة بصوت واضح:<span class="en">${esc(P[q.i][0])}</span><div style="font-size:15px">${P[q.i][1]}</div></div><div class="row"><button class="b g" onclick="play(${Q.id},${q.i})">🔊 استمع أولاً</button><button class="b t" id="sayb" onclick="say()">🎙 تحدث</button></div><div class="fb" id="sayfb"></div><div id="selfr"></div>`}
+  h+=`<div id="nx"></div></div>`;app.innerHTML=h;window.scrollTo(0,0);
+}
+function next(){Q.k++;if(Q.k>=Q.qs.length)result();else showQ()}
+function ans(el,ok){
+  if(document.querySelector('.opt.right,.opt.wrong'))return;
+  el.classList.add(ok?'right':'wrong');
+  if(ok)Q.ok++; else{const q=Q.qs[Q.k];const L=LEVELS.find(x=>x.id==Q.id),P=L.p;let c;
+    document.querySelectorAll('.opt').forEach(b=>{if(b.getAttribute('onclick').endsWith('true)'))b.classList.add('right')})}
+  $('#nx').innerHTML=`<div class="row"><button class="b o" onclick="next()">${ok?'صحيح ✅ التالي':'التالي'} ←</button></div>`;
+}
+function say(){
+  const q=Q.qs[Q.k],t=LEVELS.find(x=>x.id==Q.id).p[q.i][0],fb=$('#sayfb');fb.textContent='🎙 تحدث الآن...';
+  listen(t,r=>{const ok=r.ratio>=0.6;fb.innerHTML=renderScore(r)+`<div>${verdict(r.ratio)} (${Math.round(r.ratio*100)}%)</div>`;if(!q.done){q.done=1;if(ok)Q.ok++}$('#nx').innerHTML=`<div class="row"><button class="b o" onclick="next()">التالي ←</button></div>`},
+  e=>{if(e==='no'||e==='service-not-allowed'||e==='x'){fb.textContent='التقييم التلقائي غير متاح على هذا المتصفح. استمع ثم انطق الجملة وقيّم نفسك بصدق:';$('#selfr').innerHTML=`<div class="row"><button class="b t" onclick="selfr(1)">نطقتها صح ✅</button><button class="b r" onclick="selfr(0)">أحتاج تدريب</button></div>`}else fb.textContent=e==='not-allowed'?'اسمح للمتصفح باستخدام الميكروفون ثم حاول.':'لم أسمع شيئاً. اضغط تحدث وحاول مرة أخرى.'});
+}
+function selfr(ok){const q=Q.qs[Q.k];if(!q.done){q.done=1;if(ok)Q.ok++}$('#selfr').innerHTML='';$('#nx').innerHTML=`<div class="row"><button class="b o" onclick="next()">التالي ←</button></div>`}
+function result(){
+  const r=Q.ok/Q.qs.length,pass=r>=PASS;const p=prog[Q.id]||{best:0};
+  if(r>p.best)p.best=r;if(pass)p.pass=true;prog[Q.id]=p;save();
+  const nxt=LEVELS.find(x=>x.id==Q.id+1);
+  app.innerHTML=header()+`<div class="card center"><div class="big">${pass?'🏆':'💪'}</div><h2 style="color:var(--sand)">${pass?'مبروك! نجحت في المستوى':'قريب جداً! كرر المستوى وحاول مرة أخرى'}</h2><div style="font-size:30px;font-weight:800">${Q.ok} / ${Q.qs.length} (${Math.round(r*100)}%)</div><p>${pass?'ممتاز. استمر وانتقل للمستوى التالي.':'استمع للجمل مرة أخرى وسجّل صوتك، ثم أعد الاختبار.'}</p><div class="row" style="justify-content:center"><button class="b g" onclick="level(${Q.id})">مراجعة المستوى</button><button class="b" onclick="quiz(${Q.id})">أعد الاختبار</button>${pass&&nxt?`<button class="b o" onclick="level(${nxt.id})">المستوى التالي ←</button>`:''}<button class="b g" onclick="home()">الرئيسية</button></div></div>`;
+}
+home();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
