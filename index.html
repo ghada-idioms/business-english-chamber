@@ -5,8 +5,7 @@
 <title>English for Business | الغرفة التجارية</title>
 <meta name="theme-color" content="#222B56">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--navy:#222B56;--blue:#0B4683;--teal:#1A9695;--gold:#D69510;--sand:#F2D679;--ink:#121B2B;--cream:#FFF6DC;--ok:#1A9695;--bad:#C0392B}
@@ -60,7 +59,9 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 let cur=null;
 function stopAudio(){if(cur){cur.pause();cur=null}}
-function play(l,i,slow,done){stopAudio();const a=new Audio(`L${l}_${i}.mp3`);a.playbackRate=slow?0.7:1;a.preservesPitch=true;a.webkitPreservesPitch=true;cur=a;if(done)a.onended=done;a.onerror=()=>{if(done)done()};a.play().catch(()=>{});}
+window.AUD={};const loading={};
+function loadAudio(l){if(loading[l])return loading[l];return loading[l]=new Promise(r=>{const s=document.createElement('script');s.src='audio_L'+l+'.js';s.onload=()=>r(true);s.onerror=()=>{delete loading[l];r(false)};document.head.appendChild(s)})}
+async function play(l,i,slow,done){stopAudio();await loadAudio(l);const src=AUD['L'+l+'_'+i];if(!src){if(done)done();return}const a=new Audio(src);a.playbackRate=slow?0.7:1;a.preservesPitch=true;a.webkitPreservesPitch=true;cur=a;if(done)a.onended=done;a.play().catch(()=>{if(done)done()});}
 function header(){return `<header class="top"><div class="logo">E</div><div><h1>English for Business</h1><div class="sub">إنجليزي الأعمال | الغرفة التجارية السعودية</div></div></header>`}
 function home(){
   stopAudio();
@@ -71,7 +72,7 @@ function home(){
   app.innerHTML=h;window.scrollTo(0,0);
 }
 function level(id){
-  stopAudio();const L=LEVELS.find(x=>x.id==id);
+  stopAudio();loadAudio(id);const L=LEVELS.find(x=>x.id==id);
   let h=header()+`<button class="back" onclick="home()">← المستويات</button><div class="card hero"><h2 style="direction:ltr;text-align:left">${L.ic} Level ${L.id}: ${esc(L.en)}</h2><div>${L.ar}</div></div>`;
   h+=`<h3>١. تعلّم الجمل</h3><div class="note">اضغط 🔊 للاستماع، 🐢 للاستماع ببطء، ثم سجّل صوتك وقارن، ثم اضغط ✅ لتقييم نطقك.</div>`;
   L.p.forEach((p,i)=>{h+=`<div class="card ph" id="c${i}"><div class="en">${esc(p[0])}</div><div class="ar">${p[1]}</div><div class="pr">النطق: ${p[2]}</div>
@@ -119,7 +120,7 @@ function check(l,i){
 // ---- quiz ----
 let Q=null;
 function quiz(id){
-  stopAudio();const L=LEVELS.find(x=>x.id==id),P=L.p;const idx=[0,1,2,3,4,5,6,7];
+  stopAudio();loadAudio(id);const L=LEVELS.find(x=>x.id==id),P=L.p;const idx=[0,1,2,3,4,5,6,7];
   const qs=[];
   const pick=(n,ex=[])=>shuffle(idx.filter(i=>!ex.includes(i))).slice(0,n);
   const a=pick(3);
